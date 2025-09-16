@@ -26,7 +26,7 @@ const SplashScreen = ({navigation}) => {
       if (!login) {
         navigation.replace('Login');
       } else if (fTimeU) {
-        navigation.replace('Welcome');
+        navigation.replace('Home');
       } else {
         navigation.replace('Home');
       }

@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
   Platform,
   Keyboard,
+  FlatList,
 } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Global from '../utility/Global';
@@ -29,7 +30,8 @@ import {useRoute} from '@react-navigation/native';
 import {addMobileNo, addPartyName} from '../redux/reducerSlice/SampleSlice';
 import { Dropdown } from 'react-native-element-dropdown';
  
-import {addCart} from '../redux/reducerSlice/CartSlice';
+ 
+import { addToCart } from '../redux/reducerSlice/NewCartSlice';
 
 
 let RESPONSE_ID = 0;
@@ -270,7 +272,7 @@ const CreateNewOrder = props => {
   //     }
   //   };
 const handleAddToCart = (item) => {
-  dispatch(addCart(item));
+   dispatch(addToCart(item));
   // props.navigation.navigate('CartsAllProducts');
 };
   const loadSeasonList = async ID => {
@@ -478,47 +480,43 @@ const handleAddToCart = (item) => {
             {/* /// New season name/// New season name */}
             {isCustomer === false ? (
               <>
-<Dropdown
-  style={{
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    padding: 12,
-    backgroundColor: '#fff',
-  }}
-  placeholder="Select Season"
-  data={seasonList}
-  labelField="name"
-  valueField="id"
-  value={seasonID}
-  onChange={item => {
-    setSeasonName(item.name);
-    setSeasonID(item.id);
-  }}
-  renderItem={(item) => (
-    <View
-      style={{
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        padding: 12,
-      }}
-    >
-      <Text style={{ fontSize: 16, color: '#333' }}>{item.productName}</Text>
-      <TouchableOpacity
-        style={{
-          backgroundColor: '#007bff',
-          borderRadius: 6,
-          paddingVertical: 4,
-          paddingHorizontal: 8,
-        }}
-        onPress={() => handleAddToCart(item)}
-      >
-        <Text style={{ color: '#fff' }}>+ Add</Text>
-      </TouchableOpacity>
-    </View>
-  )}
-/>
+ 
+ <FlatList
+        data={seasonList}
+        keyExtractor={item => item.id.toString()}
+         style={{ maxHeight:540}}
+        renderItem={({item}) => (
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              paddingVertical: 12,
+              borderBottomWidth: 1,
+              borderColor: '#eee',
+             
+            }}
+          >
+            <Text style={{fontSize: 16, color: '#333'}}>
+              {item.productName}
+            </Text>
+            <TouchableOpacity
+              onPress={() => {
+                console.log('Adding to cart:', item);
+                dispatch(addToCart(item));
+              }}
+              style={{
+                backgroundColor: '#007bff',
+                borderRadius: 6,
+                paddingVertical: 6,
+                paddingHorizontal: 12,
+              }}
+            >
+              <Text style={{color: '#fff'}}>Add</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      />
                 {/* <UI.InputDropdown
                   placeholder="Select Season"
                   icon="Safety"

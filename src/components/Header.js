@@ -90,6 +90,8 @@ export default props => {
             style={{marginRight: 10, position: 'relative'}}
             onPress={() => {
               props.navigation.navigate('Cart');
+               
+
             }}>
             <UI.Flex
               center

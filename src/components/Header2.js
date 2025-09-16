@@ -49,7 +49,9 @@ export default props => {
             activeOpacity={0.8}
             style={{marginRight: 10, position: 'relative'}}
             onPress={() => {
-              props.navigation.navigate('Cart');
+              // props.navigation.navigate('Cart');
+              props.navigation.navigate('CartScreen');
+
             }}>
             <UI.Flex
               center

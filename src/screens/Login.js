@@ -95,7 +95,7 @@ const Login = props => {
     if (resWelcome != null && resWelcome != undefined && resWelcome != false) {
       props.navigation.navigate('Home');
     } else {
-      props.navigation.navigate('Welcome');
+      props.navigation.navigate('Home');
     }
   };
 
@@ -110,7 +110,7 @@ const Login = props => {
     if (resWelcome != null && resWelcome != undefined && resWelcome != false) {
       props.navigation.navigate('Home');
     } else {
-      props.navigation.navigate('Welcome');
+      props.navigation.navigate('Home');
     }
   };
 
@@ -215,7 +215,7 @@ const Login = props => {
           ) {
             props.navigation.navigate('Home');
           } else {
-            props.navigation.navigate('Welcome');
+            props.navigation.navigate('Home');
           }
           console.log('Error');
           // Alert.alert(

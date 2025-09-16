@@ -74,6 +74,7 @@ import PendingReceiveJobWorkers from '../screens/PendingReceiveJobWorkers.js';
 import {createStackNavigator} from '@react-navigation/stack';
 import ViewOrders from './Cart/ViewOrders.js';
 import FallbackScreen from '../screens/FallbackScreen.js';
+import CartScreen from '../screens/CartScreen.js';
 
 const DrawerStack = createStackNavigator();
 
@@ -83,6 +84,8 @@ const DrawerStackScreens = () => (
     <DrawerStack.Screen name="Catalogue" component={Catalogue} />
     <DrawerStack.Screen name="CatalogueDetails" component={CatalogueDetails} />
     <DrawerStack.Screen name="Cart" component={Cart} />
+    <DrawerStack.Screen name="CartScreen" component={CartScreen} />
+
     {/* Add more screens if you want them to be inside drawer navigation stack */}
 
     <DrawerStack.Screen name="allDesign" component={AllDesign} />
