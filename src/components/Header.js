@@ -13,7 +13,7 @@ export default props => {
 
   const [search, setSearch] = useState('');
   return (
-    <UI.Flex bg="#099fc4" p={10}>
+    <UI.Flex bg="#F1CF26" p={10}>
       <UI.Flex middle width="70%" maxwidth="70%" minwidth="70%">
         <TouchableOpacity
           activeOpacity={0.8}

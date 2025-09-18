@@ -80,7 +80,9 @@ const DrawerStack = createStackNavigator();
 
 const DrawerStackScreens = () => (
   <DrawerStack.Navigator screenOptions={{headerShown: false}}>
-    <DrawerStack.Screen name="Dashboard" component={Dashboard} />
+    {/* <DrawerStack.Screen name="Dashboard" component={Dashboard} /> */}
+    <DrawerStack.Screen name="CreateNewOrder" component={CreateNewOrder} />
+
     <DrawerStack.Screen name="Catalogue" component={Catalogue} />
     <DrawerStack.Screen name="CatalogueDetails" component={CatalogueDetails} />
     <DrawerStack.Screen name="Cart" component={Cart} />
@@ -112,7 +114,7 @@ const DrawerStackScreens = () => (
       name="OrderDetailsViewer"
       component={OrderDetailsViewer}
     />
-    <DrawerStack.Screen name="CreateNewOrder" component={CreateNewOrder} />
+    {/* <DrawerStack.Screen name="CreateNewOrder" component={CreateNewOrder} /> */}
     <DrawerStack.Screen name="Scan" component={Scan} />
     <DrawerStack.Screen
       name="ScanUsingDesignNo"
@@ -425,7 +427,7 @@ class Nav extends Global {
                   middle
                   width={80}
                   height={80}
-                  bg={colors.violet}
+                  bg={colors.yellow}
                   o={100}>
                   <UI.Text color="#fff" size={50} bold upper>
                     {this.state.NAME.substr(0, 1)}
@@ -435,7 +437,7 @@ class Nav extends Global {
               <UI.Div ml={20}>
                 <UI.Text
                   mt={20}
-                  color={colors.violet}
+                  color={colors.yellow}
                   size={16}
                   font={fonts.mb}>
                   {this.state.NAME}
@@ -484,49 +486,49 @@ class Nav extends Global {
                         <MaterialCommunityIcons
                           name={el.headerIconName.name}
                           size={el.headerIconName.size}
-                          color="#3698eb"
+                          color="#f1CF26"
                         />
                       ) : null}
                       {el.headerIconName.icon == 'MaterialIcons' ? (
                         <MaterialIcons
                           name={el.headerIconName.name}
                           size={el.headerIconName.size}
-                          color="#3698eb"
+                          color="#f1CF26"
                         />
                       ) : null}
                       {el.headerIconName.icon == 'AntDesign' ? (
                         <AntDesign
                           name={el.headerIconName.name}
                           size={el.headerIconName.size}
-                          color="#3698eb"
+                          color="#f1CF26"
                         />
                       ) : null}
                       {el.headerIconName.icon == 'Feather' ? (
                         <Feather
                           name={el.headerIconName.name}
                           size={el.headerIconName.size}
-                          color="#3698eb"
+                          color="#f1CF26"
                         />
                       ) : null}
                       {el.headerIconName.icon == 'FontAwesome6' ? (
                         <FontAwesome6
                           name={el.headerIconName.name}
                           size={el.headerIconName.size}
-                          color="#3698eb"
+                          color="#f1CF26"
                         />
                       ) : null}
                       {el.headerIconName.icon == 'Octicons' ? (
                         <Octicons
                           name={el.headerIconName.name}
                           size={el.headerIconName.size}
-                          color="#3698eb"
+                          color="#f1CF26"
                         />
                       ) : null}
                       {el.headerIconName.icon == 'Ionicons' ? (
                         <Ionicons
                           name={el.headerIconName.name}
                           size={el.headerIconName.size}
-                          color="#3698eb"
+                          color="#f1CF26"
                         />
                       ) : null}
                       <UI.Text ml={10} style={style.menuHeaderText}>
@@ -576,7 +578,7 @@ class Nav extends Global {
                                 <MaterialCommunityIcons
                                   name={item.iconName.name}
                                   size={item.iconName.size}
-                                  color="#3698eb"
+                                  color="#f1CF26"
                                 />
                               ) : null}
 
@@ -584,42 +586,42 @@ class Nav extends Global {
                                 <MaterialIcons
                                   name={item.iconName.name}
                                   size={item.iconName.size}
-                                  color="#3698eb"
+                                  color="#f1CF26"
                                 />
                               ) : null}
                               {item.iconName.icon == 'AntDesign' ? (
                                 <AntDesign
                                   name={item.iconName.name}
                                   size={item.iconName.size}
-                                  color="#3698eb"
+                                  color="#f1CF26"
                                 />
                               ) : null}
                               {item.iconName.icon == 'Feather' ? (
                                 <Feather
                                   name={item.iconName.name}
                                   size={item.iconName.size}
-                                  color="#3698eb"
+                                  color="#f1CF26"
                                 />
                               ) : null}
                               {item.iconName.icon == 'FontAwesome6' ? (
                                 <FontAwesome6
                                   name={item.iconName.name}
                                   size={item.iconName.size}
-                                  color="#3698eb"
+                                  color="#f1CF26"
                                 />
                               ) : null}
                               {item.iconName.icon == 'Octicons' ? (
                                 <Octicons
                                   name={item.iconName.name}
                                   size={item.iconName.size}
-                                  color="#3698eb"
+                                  color="#f1CF26"
                                 />
                               ) : null}
                               {item.iconName.icon == 'Ionicons' ? (
                                 <Ionicons
                                   name={item.iconName.name}
                                   size={item.iconName.size}
-                                  color="#3698eb"
+                                  color="#f1CF26"
                                 />
                               ) : null} */}
 
@@ -637,7 +639,7 @@ class Nav extends Global {
                                 Linking.openURL(`https://www.rebininfotech.com/products/garments-mantra`)
                             }} >
                                 <UI.Flex middle style={style.menuItem}>
-                                    <AntDesign name="infocirlceo" size={18} color="#3698eb" />
+                                    <AntDesign name="infocirlceo" size={18} color="#f1CF26" />
                                     <UI.Text ml={10} style={style.menuItemText}>Support</UI.Text>
                                 </UI.Flex>
                             </TouchableOpacity> */}
@@ -655,7 +657,7 @@ class Nav extends Global {
                 activeOpacity={0.8}
                 onPress={() => this.handelShareApp()}>
                 <UI.Flex middle>
-                  <AntDesign name="sharealt" size={18} color="#3698eb" />
+                  <AntDesign name="sharealt" size={18} color="#f1CF26" />
                   <UI.Text bold style={style.menuItemText}>
                     Share App
                   </UI.Text>
@@ -690,7 +692,7 @@ class Nav extends Global {
                 <UI.Flex
                   middle
                   style={[style.menuItem, {borderBottomWidth: 0}]}>
-                  <AntDesign name="logout" size={18} color="#3698eb" />
+                  <AntDesign name="logout" size={18} color="#f1CF26" />
                   <UI.Text bold style={style.menuItemText}>
                     Logout
                   </UI.Text>

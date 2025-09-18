@@ -62,7 +62,7 @@ export const ButtonViolet = props => {
   return (
     <TouchableOpacity
       style={[
-        {backgroundColor: colors.violet},
+        {backgroundColor: colors.yellow},
         props.red != undefined ? styles.bgRed : styles.bgBlack,
         props.ml != undefined ? {marginLeft: props.ml} : null,
         props.mr != undefined ? {marginRight: props.mr} : null,
@@ -355,14 +355,14 @@ export const Input = props => {
       mb={props.mb}
       mr={props.r}>
       {props.icontype == 'a' ? (
-        <AntDesign name={props.icon} size={18} color="#fff"></AntDesign>
+        <AntDesign name={props.icon} size={18} color="#548dda"></AntDesign>
       ) : (
-        <Entypo name={props.icon} size={18} color="#fff"></Entypo>
+        <Entypo name={props.icon} size={18} color="#548dda"></Entypo>
       )}
 
       <TextInput
         style={styleInput.textBox}
-        placeholderTextColor="#fff"
+        placeholderTextColor="#333"
         {...props}
       />
     </Flex>
@@ -1049,7 +1049,7 @@ export const InputDropdown3 = ({
 const styleInput = StyleSheet.create({
   border: {
     borderBottomWidth: 1,
-    borderBottomColor: '#fff',
+    borderBottomColor: '#548dda',
   },
   borderBlue: {
     borderBottomWidth: 1,
@@ -1079,7 +1079,10 @@ const styleInput = StyleSheet.create({
     width: '93%',
     maxWidth: '93%',
     maxWidth: '93%',
-    color: '#fff',
+    // color: '#fff',
+     color: '#333',
+
+    
     paddingTop: 0,
     paddingBottom: 0,
   },

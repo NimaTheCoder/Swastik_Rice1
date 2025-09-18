@@ -14,6 +14,8 @@ export const colors = {
   violet: '#3698eb', //this is theme color
   tute: '#099fc4',
   black: '#334155',
+  orange: '#FFA725',
+  yellow:'#f1cf26'
 };
 export const fonts = {
   mt: 'Montserrat-Thin',

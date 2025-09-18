@@ -69,8 +69,8 @@ const XLayout = props => {
   };
 
   return (
-    <View style={{flex: 1, backgroundColor: '#067c99'}}>
-      <StatusBar barStyle="light-content" backgroundColor="#067c99" />
+    <View style={{flex: 1, backgroundColor: '#F1CF26'}}>
+      <StatusBar barStyle="light-content" backgroundColor="#F1CF26" />
       <View style={{flex: 1}}>
         {props.title === undefined ? (
           <Header {...props} />

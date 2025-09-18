@@ -115,12 +115,12 @@ function AppWithDispatch() {
   };
 
   return (
-    <ErrorBoundary FallbackComponent={FallbackScreen} onError={errorHandler}>
-      <SafeAreaView style={{flex: 1, backgroundColor: '#099fc4'}}>
+    
+      <SafeAreaView style={{flex: 1, backgroundColor: '#F1CF26'}}>
         <NavigationContainer ref={navigationRef}>
           <Navigation />
         </NavigationContainer>
       </SafeAreaView>
-    </ErrorBoundary>
+    
   );
 }

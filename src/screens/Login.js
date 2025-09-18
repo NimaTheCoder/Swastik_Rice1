@@ -73,7 +73,7 @@ const Login = props => {
   const [credential, setCredential] = useState({
     email: '',
     password: '',
-    companyCode: 'C001',
+    companyCode: 'C004',
     userType: 'M',
   });
   const [validation, setValidation] = useState({
@@ -539,19 +539,19 @@ const Login = props => {
       {/* <StatusBar translucent barStyle="light-content" backgroundColor="#000" /> */}
       <KeyboardAwareScrollView keyboardShouldPersistTaps="always">
         <Image source={images.LoginBg} style={style.loginBG} />
-        <UI.Container mt={Platform.OS == 'ios' ? 60 : 0}>
-          <UI.Flex pt={30} pl={50} pr={50} middle column height={530}>
+        <UI.Container mt={Platform.OS == 'ios' ? 60 : 30}>
+          <UI.Flex pt={40} pl={50} pr={50} middle column height={530}>
             <Image source={images.Logo} style={style.logo} />
             {login === true ? (
               <>
-                <UI.Text color="#fff" mt={20} size={28} font={fonts.mb}>
+                {/* <UI.Text color="#fff" mt={20} size={28} font={fonts.mb}>
                   Login
-                </UI.Text>
-                <UI.Div mt={20} maxwidth="100%" width="100%" minidth="100%">
+                </UI.Text> */}
+                <UI.Div mt={60} maxwidth="100%" width="100%" minidth="100%">
                   <UI.Input
                     autoCapitalize="none"
                     icontype="a"
-                    mb={25}
+                    mb={40}
                     placeholder="User name"
                     icon="user"
                     value={credential?.email}
@@ -572,12 +572,12 @@ const Login = props => {
                       setPasswordVisible(value);
                     }}>
                     {passwordVisible === true ? (
-                      <MaterialIcons name="visibility" size={15} color="#fff" />
+                      <MaterialIcons name="visibility" size={15} color="#548dda" />
                     ) : (
                       <MaterialIcons
                         name="visibility-off"
                         size={15}
-                        color="#fff"
+                        color="#548dda"
                       />
                     )}
                   </TouchableOpacity>
@@ -699,7 +699,7 @@ const Login = props => {
           </UI.Flex>
         </UI.Container>
 
-        <UI.Container>
+        {/* <UI.Container>
           <UI.Div pt={20} mb={18} pl={50} pr={50}>
             <UI.Text mb={15} center color="#858585">
               Connect with Us
@@ -749,7 +749,7 @@ const Login = props => {
           <UI.Text mt={13} color="#858585" font={fonts.mm} center size={9}>
             V - {DeviceInfo.getVersion()}
           </UI.Text>
-        </UI.Container>
+        </UI.Container> */}
       </KeyboardAwareScrollView>
     </View>
   );
@@ -757,16 +757,18 @@ const Login = props => {
 
 const style = StyleSheet.create({
   loginBG: {
-    height: Platform.OS == 'ios' ? 600 : 530,
+   height: Platform.OS == 'ios' ? 600 : 530,
     width: '100%',
-    resizeMode: 'stretch',
+    resizeMode: 'cover',
     position: 'absolute',
     top: 0,
     left: 0,
+    
+    
   },
   logo: {
-    height: 78,
-    width: 110,
+    height: 84,
+    width: 160,
     resizeMode: 'stretch',
   },
   social: {

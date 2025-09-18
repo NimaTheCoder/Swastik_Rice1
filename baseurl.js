@@ -18,7 +18,7 @@
 // //  https://api.garmentsmantra.com/api/
 
 
-const status = true; // true = live, false = staging
+const status = false; // true = live, false = staging
 
 export const baseUrl = status
   ? 'https://api.garmentsmantra.com/api/' // live URL

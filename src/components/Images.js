@@ -1,10 +1,12 @@
 //Global
 // export const Logo=require('../assets/logo.png');
-export const Logo=require('../assets/swastikRicelogo.png');
+export const Logo=require('../assets/defaultlogo.png');
 
 export const LogoBlack=require('../assets/logo_black.png');
 export const Loader=require('../assets/loader.png');
-export const LoginBg=require('../assets/login_bg.png');
+// export const LoginBg=require('../assets/login_bg.png');
+export const LoginBg=require('../assets/backgroundSwastik.png');
+
 export const Fb=require('../assets/fb.png');
 export const Tw=require('../assets/tw.png');
 export const Ldin=require('../assets/ldin.png');

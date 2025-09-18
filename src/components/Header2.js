@@ -6,12 +6,15 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import Zocial from 'react-native-vector-icons/Zocial';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import {useNavigation} from '@react-navigation/native';
+import {useDispatch, useSelector} from 'react-redux';
 
 export default props => {
   // const navigation = useNavigation();
+  const {cartItems} = useSelector(state => state.cart);
+  const totalQuantity = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <UI.Flex bg="#099fc4" p={10}>
+    <UI.Flex bg="#f1cf26" p={10}>
       <UI.Flex middle width="70%" maxwidth="70%" minwidth="70%">
         <TouchableOpacity
           activeOpacity={0.8}
@@ -51,7 +54,6 @@ export default props => {
             onPress={() => {
               // props.navigation.navigate('Cart');
               props.navigation.navigate('CartScreen');
-
             }}>
             <UI.Flex
               center
@@ -64,11 +66,7 @@ export default props => {
               width={20}
               style={{position: 'absolute'}}>
               <UI.Text font={fonts.mb} color={colors.violet}>
-                {props.cartCount != null
-                  ? props.cartCount != undefined
-                    ? props.cartCount
-                    : 0
-                  : 0}
+                {totalQuantity}
               </UI.Text>
             </UI.Flex>
             <Zocial name="cart" color="#fff" size={25} />

@@ -8,6 +8,7 @@ import {
   Platform,
   Keyboard,
   FlatList,
+  TextInput,
 } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Global from '../utility/Global';
@@ -28,10 +29,10 @@ import GlobalContext from '../context/GlobalContext';
 import {useDispatch, useSelector} from 'react-redux';
 import {useRoute} from '@react-navigation/native';
 import {addMobileNo, addPartyName} from '../redux/reducerSlice/SampleSlice';
-import { Dropdown } from 'react-native-element-dropdown';
- 
- 
-import { addToCart } from '../redux/reducerSlice/NewCartSlice';
+import {Dropdown} from 'react-native-element-dropdown';
+
+import {addToCart} from '../redux/reducerSlice/NewCartSlice';
+import {removeFromCart} from '../redux/reducerSlice/NewCartSlice';
 
 
 let RESPONSE_ID = 0;
@@ -40,7 +41,9 @@ const CreateNewOrder = props => {
   const route = useRoute();
 
   const dispatch = useDispatch();
-  const {cartItems} = useSelector(state => state.cartsItems);
+  const { cartItems } = useSelector(state => state.cart);
+  console.log('cartItems', cartItems)
+  // const {cartItems} = useSelector(state => state.cartsItems);
   const action = useRef(new _Party()).current;
   // const Order = useRef(new Order()).current;
   const toolsRef = useRef();
@@ -64,37 +67,37 @@ const CreateNewOrder = props => {
   //const [seasonList, setSeasonList] = useState([]);
 
   const seasonList = [
-  { "id": 1, "productName": "SONA SWASTIK" },
-  { "id": 2, "productName": "BASKATHI 26KG" },
-  { "id": 3, "productName": "BASKATHI 10KG" },
-  { "id": 4, "productName": "BASKATHI SKG" },
-  { "id": 5, "productName": "SWASTIKUSNA" },
-  { "id": 6, "productName": "STEAM BPT" },
-  { "id": 7, "productName": "REJECTION SOKGS" },
-  { "id": 8, "productName": "BOILED BPT 26KG" },
-  { "id": 9, "productName": "JEERA SWASTIK" },
-  { "id": 10, "productName": "GOBINDOBHOG" },
-  { "id": 11, "productName": "SONAM ATAB" },
-  { "id": 12, "productName": "DUBAR RAJA RANI" },
-  { "id": 13, "productName": "ATAB SA" },
-  { "id": 14, "productName": "BROKEN ATAB" },
-  { "id": 15, "productName": "NP RATNA" },
-  { "id": 16, "productName": "STEAM SWARNA" },
-  { "id": 17, "productName": "RED RATNA" },
-  { "id": 18, "productName": "SWASTIK ATAB YELLOW 1 NO." },
-  { "id": 19, "productName": "SONA SWASTIK 10KG" },
-  { "id": 20, "productName": "JEERA SWASTIK 10 KG" },
-  { "id": 21, "productName": "JEERA KATHI" },
-  { "id": 22, "productName": "RATNA 26KG" },
-  { "id": 23, "productName": "PARIMAL ATAB BLUE" },
-  { "id": 24, "productName": "ATAB RAJAJI" },
-  { "id": 25, "productName": "NEW SWASTIK USNA CHAP" },
-  { "id": 26, "productName": "USNA ORIBA" },
-  { "id": 27, "productName": "MINIKIT 26KG" },
-  { "id": 28, "productName": "MINIKIT 10KG" },
-  { "id": 29, "productName": "MINIKIT 5KG" },
-  { "id": 30, "productName": "DESI MINIKIT 26KG" }
-]
+    {id: 1, productName: 'SONA SWASTIK'},
+    {id: 2, productName: 'BASKATHI 26KG'},
+    {id: 3, productName: 'BASKATHI 10KG'},
+    {id: 4, productName: 'BASKATHI SKG'},
+    {id: 5, productName: 'SWASTIKUSNA'},
+    {id: 6, productName: 'STEAM BPT'},
+    {id: 7, productName: 'REJECTION SOKGS'},
+    {id: 8, productName: 'BOILED BPT 26KG'},
+    {id: 9, productName: 'JEERA SWASTIK'},
+    {id: 10, productName: 'GOBINDOBHOG'},
+    {id: 11, productName: 'SONAM ATAB'},
+    {id: 12, productName: 'DUBAR RAJA RANI'},
+    {id: 13, productName: 'ATAB SA'},
+    {id: 14, productName: 'BROKEN ATAB'},
+    {id: 15, productName: 'NP RATNA'},
+    {id: 16, productName: 'STEAM SWARNA'},
+    {id: 17, productName: 'RED RATNA'},
+    {id: 18, productName: 'SWASTIK ATAB YELLOW 1 NO.'},
+    {id: 19, productName: 'SONA SWASTIK 10KG'},
+    {id: 20, productName: 'JEERA SWASTIK 10 KG'},
+    {id: 21, productName: 'JEERA KATHI'},
+    {id: 22, productName: 'RATNA 26KG'},
+    {id: 23, productName: 'PARIMAL ATAB BLUE'},
+    {id: 24, productName: 'ATAB RAJAJI'},
+    {id: 25, productName: 'NEW SWASTIK USNA CHAP'},
+    {id: 26, productName: 'USNA ORIBA'},
+    {id: 27, productName: 'MINIKIT 26KG'},
+    {id: 28, productName: 'MINIKIT 10KG'},
+    {id: 29, productName: 'MINIKIT 5KG'},
+    {id: 30, productName: 'DESI MINIKIT 26KG'},
+  ];
 
   const [fairList, setFairList] = useState([]);
 
@@ -111,19 +114,19 @@ const CreateNewOrder = props => {
   const [isFairVisible, setIsFairVisible] = useState(false);
 
   const {cartAllDetails, remarkData} = useSelector(state => state.count);
-
-  useEffect(() => {
-    const focused = props.navigation.addListener('focus', async () => {
-      if (cartAllDetails?.length == 0 || cartAllDetails == null) {
-        await dispatch(addPartyName(null));
-      } else {
-        props.navigation.navigate('CartsAllProducts');
-      }
-    });
-    return () => {
-      focused();
-    };
-  }, [cartAllDetails]);
+  const [search, setSearch] = useState('');
+  // useEffect(() => {
+  //   const focused = props.navigation.addListener('focus', async () => {
+  //     if (cartAllDetails?.length == 0 || cartAllDetails == null) {
+  //       await dispatch(addPartyName(null));
+  //     } else {
+  //       props.navigation.navigate('CartsAllProducts');
+  //     }
+  //   });
+  //   return () => {
+  //     focused();
+  //   };
+  // }, [cartAllDetails]);
 
   useEffect(() => {
     const focused = props.navigation.addListener('focus', async () => {
@@ -217,64 +220,24 @@ const CreateNewOrder = props => {
       setPartyLoading(false);
     }
   };
+  const filteredList = seasonList.filter(item =>
+    item.productName.toLowerCase().includes(search.toLowerCase()),
+  );
 
-  // const searchSeasonName = async (search, ID) => {
-  //   setSeasonList([]);
-  //   setSeasonID(null);
-  //   setSeasonName(search);
-  //   setIsSeasonVisible(false);
-
-  //   if (search.trim() === '') {
-  //     setSeasonLoading(false);
-  //     return;
-  //   }
-
-  //   setSeasonLoading(true);
-
-  //   try {
-  //     const response = await action.searchSeasonName(search);
-
-  //     if (response && ID === RESPONSE_ID && response.length > 0) {
-  //       setSeasonList(response); // response now contains {id, name}
-  //       setIsSeasonVisible(true);
-  //     }
-  //   } catch (err) {
-  //     console.error('Component search error:', err);
-  //   } finally {
-  //     setSeasonLoading(false);
-  //   }
+  // const getCartQuantity = itemId => {
+  //   const found = cartItems.find(c => c.id === itemId);
+  //   return found ? found.quantity : 0;
   // };
 
-  //   const searchSeasonName = async (search, ID) => {
-  //     setSeasonList([]);
-  //     setSeasonID(null);
-  //     setSeasonName(search);
-  //     setIsSeasonVisible(false);
-  //     setSeasonLoading(true);
-
-  //     if (search !== '') {
-  //       const response = await action.searchSeasonName(search);
-  // console.log('response', response)
-  //       if (response !== false && ID === RESPONSE_ID && response.length > 0) {
-  //         setSeasonList(response);
-  //         setIsSeasonVisible(true);
-  //       }
-  //       setSeasonLoading(false);
-  //       //  else if (response == false) {
-  //       //   Alert.alert('', 'No record found');
-  //       //   setSeasonLoading(false);
-  //       // } else if (response.length === 0) {
-  //       //   Alert.alert('', 'No record found');
-  //       //   setSeasonLoading(false);
-  //       // }
-  //     } else {
-  //       setSeasonLoading(false);
-  //     }
-  //   };
-const handleAddToCart = (item) => {
-   dispatch(addToCart(item));
-  // props.navigation.navigate('CartsAllProducts');
+  const getCartQuantity = id => {
+  const item = cartItems.find(i => i.id === id);
+  return item ? item.quantity : 0;
 };
+
+  const handleAddToCart = item => {
+    dispatch(addToCart(item));
+    // props.navigation.navigate('CartsAllProducts');
+  };
   const loadSeasonList = async ID => {
     setSeasonList([]);
     setSeasonLoading(true);
@@ -353,15 +316,15 @@ const handleAddToCart = (item) => {
 
   useEffect(() => {}, [mobileNo]);
 
-  useEffect(() => {
-    if (cartItems.length !== 0) {
-      props.navigation.navigate('CartsAllProducts', {
-        catalogList: [],
-        updateState: true,
-        updateS: '',
-      });
-    }
-  }, [route?.params]);
+  // useEffect(() => {
+  //   if (cartItems.length !== 0) {
+  //     props.navigation.navigate('CartsAllProducts', {
+  //       catalogList: [],
+  //       updateState: true,
+  //       updateS: '',
+  //     });
+  //   }
+  // }, [route?.params]);
 
   const handlePartyDetails = async () => {};
 
@@ -478,77 +441,6 @@ const handleAddToCart = (item) => {
             )}
 
             {/* /// New season name/// New season name */}
-            {isCustomer === false ? (
-              <>
- 
- <FlatList
-        data={seasonList}
-        keyExtractor={item => item.id.toString()}
-         style={{ maxHeight:540}}
-        renderItem={({item}) => (
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              paddingVertical: 12,
-              borderBottomWidth: 1,
-              borderColor: '#eee',
-             
-            }}
-          >
-            <Text style={{fontSize: 16, color: '#333'}}>
-              {item.productName}
-            </Text>
-            <TouchableOpacity
-              onPress={() => {
-                console.log('Adding to cart:', item);
-                dispatch(addToCart(item));
-              }}
-              style={{
-                backgroundColor: '#007bff',
-                borderRadius: 6,
-                paddingVertical: 6,
-                paddingHorizontal: 12,
-              }}
-            >
-              <Text style={{color: '#fff'}}>Add</Text>
-            </TouchableOpacity>
-          </View>
-        )}
-      />
-                {/* <UI.InputDropdown
-                  placeholder="Select Season"
-                  icon="Safety"
-                  icontype="a"
-                  value={seasonName}
-                  isOpen={isSeasonVisible}
-                  data={seasonList}
-                
-                  onToggle={() => {
-                    Keyboard.dismiss();
-                    setIsFairVisible(false);
-                    setIsPartyListVisible(false);
-                    setIsSeasonVisible(prev => !prev);
-                  }}
-                  onSelect={item => {
-                    console.log('SELECTED SEASON', item);
-                    Keyboard.dismiss();
-                    setIsSeasonVisible(false);
-
-                    if (item === null) {
-                      setSeasonName('');
-                      setSeasonID(null);
-                    } else {
-                      setSeasonName(item.name);
-                      setSeasonID(item.id);
-                    }
-                  }}
-                 
-                  mb={10}
-                /> */}
-              </>
-            ) : null}
 
             {/* /// New fair name/// New fair name */}
             {/* {isCustomer === false ? (
@@ -588,11 +480,103 @@ const handleAddToCart = (item) => {
               </>
             ) : null} */}
           </UI.Div>
+          {isCustomer === false ? (
+            <View style={{flex: 1, backgroundColor: '#fff', padding: 10, borderRadius:12}}>
+              {/* Search Bar */}
+              <TextInput
+                placeholder="Search products..."
+                value={search}
+                onChangeText={setSearch}
+                style={{
+                  backgroundColor: '#f1f1f1',
+                  padding: 12,
+                  borderRadius: 24,
+                  borderWidth: 1,
+                  borderColor: '#ffffffff',
+                  marginBottom: 12,
+                }}
+              />
 
+              {/* Product List */}
+              <FlatList
+                data={filteredList}
+                keyExtractor={item => item.id.toString()}
+                style={{maxHeight: 278}}
+                renderItem={({item}) => {
+                  const qty = getCartQuantity(item.id);
+                  return (
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        paddingVertical: 6,
+                        paddingHorizontal: 12,
+                        backgroundColor: '#f1f1f1',
+                        borderRadius: 10,
+                        marginBottom: 10,
+                        shadowColor: '#000',
+                        shadowOpacity: 0.05,
+                        shadowRadius: 5,
+                        elevation: 2,
+                      }}>
+                      <Text style={{fontSize: 16, color: '#333', flex: 1}}>
+                        {item.productName}
+                      </Text>
+
+                      {qty > 0 ? (
+                        // Counter UI
+                        <View
+                          style={{
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            backgroundColor: '#f1cf26',
+                            borderRadius: 6,
+                            paddingVertical: 4,
+                            paddingHorizontal: 10,
+                          }}>
+                          <TouchableOpacity
+                            onPress={() => dispatch(removeFromCart(item))}>
+                            <Text style={{color: '#fff', fontSize: 18}}>-</Text>
+                          </TouchableOpacity>
+
+                          <Text
+                            style={{
+                              color: '#fff',
+                              fontSize: 16,
+                              marginHorizontal: 8,
+                            }}>
+                            {qty}
+                          </Text>
+
+                          <TouchableOpacity
+                            onPress={() => dispatch(addToCart(item))}>
+                            <Text style={{color: '#fff', fontSize: 18}}>+</Text>
+                          </TouchableOpacity>
+                        </View>
+                      ) : (
+                        // Add Button
+                        <TouchableOpacity
+                          onPress={() => dispatch(addToCart(item))}
+                          style={{
+                            backgroundColor: '#f1cf26',
+                            borderRadius: 6,
+                            paddingVertical: 6,
+                            paddingHorizontal: 16,
+                          }}>
+                          <Text style={{color: '#fff', fontSize: 16}}>Add</Text>
+                        </TouchableOpacity>
+                      )}
+                    </View>
+                  );
+                }}
+              />
+            </View>
+          ) : null}
           <UI.Div mb={10}>
             <UI.ButtonViolet
               loading={btnLoading}
-              text="Next : Scan Products"
+              text="Submit"
               onPress={async () => {
                 if (partyID != null) {
                   props.navigation.navigate('Scan', {
@@ -651,7 +635,7 @@ const style = StyleSheet.create({
     elevation: 2,
   },
   btnAddNew: {
-    backgroundColor: '#1180df',
+    backgroundColor: '#f1cf26',
     paddingHorizontal: 20,
     paddingVertical: 4,
     bottom: 5,
